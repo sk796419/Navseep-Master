@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Navseep Master">
+<title>Navseep Master</title>
+<style>
+:root{--bg:#f4f6fc;--card:#fff;--ink:#172033;--muted:#65718a;--line:#e1e6f0;--brand:#4f46e5;--brand2:#172554;--good:#087443;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(125deg,#172554,#4f46e5);color:#fff;padding:26px max(20px,calc((100% - 1080px)/2))}
+header h1{margin:5px 0;font-size:clamp(25px,4vw,38px)}header p{margin:5px 0;color:#e0e7ff}
+.wrap{max-width:1080px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.pill{border:1px solid #ffffff66;border-radius:99px;padding:4px 12px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 4px 18px #1d2b4d08}
+.stat strong{display:block;font-size:25px}.muted{color:var(--muted);font-size:13px}
+h2{font-size:20px;margin:24px 0 10px}.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.module{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;text-align:left;cursor:pointer;color:var(--ink)}
+.module:hover,.module:focus{border-color:var(--brand);outline:2px solid #4f46e522}.emoji{font-size:27px;display:block}.module b{display:block;margin:5px 0}
+button{font:inherit}.primary{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:650}
+.secondary{background:white;border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer;color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress{height:9px;border-radius:20px;background:#e9edf5;overflow:hidden}.progress span{display:block;height:100%;background:var(--brand);width:0}
+.task{margin-top:16px}.task h3{margin:0 0 8px}.question{font-size:17px;margin:12px 0}
+.option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.option:hover{border-color:var(--brand)}textarea,input{font:inherit;width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}.feedback{padding:12px;border-radius:10px;background:#f1f5ff;margin-top:12px}
+.good{color:var(--good)}.bad{color:var(--bad)}.hidden{display:none!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tag{font-size:12px;background:#eef2ff;color:#3730a3;padding:4px 8px;border-radius:99px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
+@media(max-width:700px){.grid,.modules{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.wrap{padding:14px}.stat{padding:12px}}
+
+.practice-room{margin-top:18px}.practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.timerbox{min-width:150px;text-align:right}.timer{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--brand2)}.answer-list{display:grid;gap:8px;margin:10px 0}.answer-choice{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);padding:10px;border-radius:10px;background:#fff}.answer-choice input{width:auto;margin-top:4px}.practice-field{margin:10px 0}.practice-field label{display:block;font-weight:650;margin-bottom:5px}.practice-field input,.practice-field select,.practice-field textarea{width:100%}.practice-word{display:inline-block;border:1px solid var(--line);border-radius:7px;padding:6px 8px;margin:3px;background:white;cursor:pointer}.practice-word.selected{background:#fee2e2;border-color:#dc2626}.reorder-row{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:9px;margin:7px 0;background:white}.reorder-row .sentence{flex:1}.chart-bars{display:flex;align-items:end;gap:16px;height:190px;padding:16px 12px 4px;border:1px solid var(--line);border-radius:12px;background:#fff}.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px}.chart-bar{width:min(48px,70%);background:linear-gradient(180deg,#818cf8,#4f46e5);border-radius:7px 7px 0 0;min-height:8px}.mistake-item{border-top:1px solid var(--line);padding:12px 0}.mistake-item:first-child{border-top:0}.small-note{font-size:12px;color:var(--muted)}.practice-actions{margin-top:12px}.practice-actions button{margin:3px 5px 3px 0}.checklist{display:grid;gap:7px;margin:10px 0}.checklist label{display:flex;gap:8px;align-items:center}.checklist input{width:auto}
+@media(max-width:700px){.practice-grid{grid-template-columns:1fr}.timerbox{text-align:left}.chart-bars{gap:8px}}
+
+</style>
+</head>
+<body>
+<header><div class="top"><span class="pill">PTE CORE · CURRENT FORMAT</span><span id="today"></span></div>
+<h1>🎓 NAVSEEP MASTER</h1><p>PTE Core preparation · Canada immigration English test · Official Pearson practice links</p></header>
+<main class="wrap">
+<div class="grid">
+ <div class="stat"><strong id="attempted">0</strong><span class="muted">Auto-checked attempts</span></div>
+ <div class="stat"><strong id="correct">0</strong><span class="muted">Correct auto-checks</span></div>
+ <div class="stat"><strong id="accuracy">0%</strong><span class="muted">Auto-check accuracy</span></div>
+ <div class="stat"><strong>90</strong><span class="muted">Target score</span></div>
+</div>
+<p class="small-note">Accuracy ऊपर केवल उन questions की है जिन्हें app automatically check कर सकता है। Speaking और Writing का official Pearson AI score यहाँ generate नहीं होता।</p>
+<div class="card"><div class="between"><b>📅 Daily study plan</b><span class="tag">3 hours/day</span></div>
+<div class="two" style="margin-top:12px"><div>🎤 Speaking <b>60 min</b></div><div>✍️ Writing <b>40 min</b></div><div>📖 Reading <b>40 min</b></div><div>🎧 Listening <b>40 min</b></div></div>
+<p class="muted">हर दिन चारों skills की practice करो। पहले accuracy और fluency पर ध्यान दो, फिर speed बढ़ाओ।</p></div>
+<h2>Choose a practice module</h2>
+<div class="modules">
+<button class="module" data-module="Speaking"><span class="emoji">🎤</span><b>Speaking</b><span class="muted">Read Aloud · Repeat Sentence · Describe Image</span></button>
+<button class="module" data-module="Writing"><span class="emoji">✍️</span><b>Writing</b><span class="muted">Summarize Written Text · Write Email</span></button>
+<button class="module" data-module="Reading"><span class="emoji">📖</span><b>Reading</b><span class="muted">Fill blanks · Multiple choice</span></button>
+<button class="module" data-module="Listening"><span class="emoji">🎧</span><b>Listening</b><span class="muted">Dictation · Comprehension</span></button>
+</div>
+<section id="practice" class="card task hidden">
+ <div class="between"><div><span class="tag" id="moduleTag"></span><h3 id="taskTitle"></h3></div><button class="secondary" id="closeTask">Close</button></div>
+ <p class="question" id="prompt"></p><div id="answerArea"></div><div id="feedback" class="feedback hidden" aria-live="polite"></div>
+ <div class="row" style="margin-top:12px"><button class="primary hidden" id="next">Next question →</button></div>
+</section>
+<h2>Practice tools</h2>
+<div class="two">
+<section class="card"><h3>🎙 Speaking recorder</h3><p class="muted">Record your response, listen back, and check pronunciation, pace and pauses yourself.</p>
+<p><b>Prompt:</b> The importance of education in modern society.</p>
+<div class="row"><button class="primary" id="startRec">Start recording</button><button class="secondary" id="stopRec" disabled>Stop</button></div><p class="muted" id="recStatus">Microphone permission may be required.</p><audio id="playback" controls class="hidden" style="width:100%"></audio></section>
+<section class="card"><h3>✍️ Writing review</h3><p class="muted">Basic writing checks (not an official PTE AI score).</p>
+<textarea id="essay" placeholder="Write your essay or summary here..."></textarea><div class="row" style="margin-top:10px"><button class="primary" id="reviewWriting">Review writing</button><span class="muted" id="wordCount">0 words</span></div><div id="writingFeedback" class="feedback hidden"></div></section>
+</div>
+<h2>🧪 Official PTE Core practice resources</h2>
+<section class="card"><b>Official PTE Core practice questions and scoring</b><p class="muted">इस app के built-in interactive examples स्वतंत्र रूप से बनाए गए practice prompts हैं, Pearson के actual/recalled questions नहीं। Pearson के official PTE Core Question Bank में authentic practice questions और explanations उपलब्ध हैं। Official scored practice test के लिए Pearson की preparation page देखें।</p><div class="row"><a class="primary" style="text-decoration:none" href="https://www.pearsonpte.com/pte-core/preparation/" target="_blank" rel="noopener">Pearson PTE Core Preparation</a><a class="secondary" style="text-decoration:none" href="https://www.pearsonpte.com/pte-core/preparation/" target="_blank" rel="noopener">Free Smart Prep</a></div></section>
+
+<h2>📚 PTE Core Exam Task Library – 19 Official Task Types</h2>
+<section class="card" id="verifiedTaskLibrary">
+ <div class="between"><b>Current PTE Core question types</b><span class="tag">19 scored task types</span></div>
+ <p class="muted">इस library में Pearson के current PTE Core test format में बताए गए task types ही हैं। नीचे दिए गए नाम exam में आने वाले formats हैं; इन्हें live exam में आए हुए exact questions न समझें। असली practice questions और audio के लिए Pearson के official resources खोलें।</p>
+ <div class="row" style="margin:12px 0"><label for="verifiedSkill"><b>Skill</b></label><select id="verifiedSkill" style="padding:9px;border:1px solid var(--line);border-radius:9px;background:white"><option>Speaking</option><option>Writing</option><option>Reading</option><option>Listening</option></select></div>
+ <div id="verifiedTaskList"></div>
+ <p class="muted">Personal Introduction केवल familiarisation के लिए है और score में शामिल नहीं होता।</p>
+ <div class="row"><a class="primary" style="text-decoration:none" href="https://www.pearsonpte.com/pte-core/preparation/question-bank/" target="_blank" rel="noopener">Official PTE Core Question Bank</a><a class="secondary" style="text-decoration:none" href="https://www.pearsonpte.com/pte-core/test-format/" target="_blank" rel="noopener">Official PTE Core Test Format</a></div>
+</section>
+
+<h2>🎯 Interactive PTE Core Practice Room</h2>
+<section class="card practice-room" id="practiceRoom">
+ <p class="muted">यहाँ 19 official PTE Core scored task formats के लिए practice examples, timer और answer checking हैं। सभी built-in examples नए बनाए गए practice prompts हैं—Pearson के live या recalled exam questions नहीं। Listening में browser की computer voice इस्तेमाल होती है, Pearson की original audio नहीं।</p>
+ <div class="row">
+  <div class="practice-field" style="min-width:170px;flex:1"><label for="prSkill">Skill</label><select id="prSkill"><option>Speaking</option><option>Writing</option><option>Reading</option><option>Listening</option></select></div>
+  <div class="practice-field" style="min-width:220px;flex:2"><label for="prType">PTE Core task type</label><select id="prType"></select></div>
+  <div style="align-self:end"><button class="primary" id="prLoad">Open practice</button></div>
+ </div>
+ <div id="prWorkspace" class="hidden">
+  <div class="between" style="align-items:flex-start;border-top:1px solid var(--line);padding-top:14px;margin-top:8px">
+   <div><span class="tag" id="prSkillTag"></span><h3 id="prTitle" style="margin:7px 0 3px"></h3><div class="muted" id="prTiming"></div></div>
+   <div class="timerbox"><div class="timer" id="prTimer">00:00</div><div class="small-note" id="prTimerPhase">Practice timer</div><div class="row" style="justify-content:flex-end;margin-top:5px"><button class="primary" id="prTimerStart">Start timer</button><button class="secondary" id="prTimerReset">Reset</button></div></div>
+  </div>
+  <p class="question" id="prInstruction"></p>
+  <div id="prStimulus"></div>
+  <div id="prAnswerArea"></div>
+  <div class="row practice-actions"><button class="primary" id="prCheck">Check answer</button><button class="secondary" id="prReveal">Show model answer</button><button class="secondary" id="prNext">Next task type →</button></div>
+  <div id="prFeedback" class="feedback hidden" aria-live="polite"></div>
+  <p class="small-note" id="prFootnote">Automatic checking is for practice only, not an official Pearson score.</p>
+ </div>
+</section>
+<h2>📌 Mistake Notebook</h2>
+<section class="card" id="mistakeNotebook">
+ <div class="between"><b>Incorrect answers to review</b><span class="tag" id="mistakeCount">0 saved</span></div>
+ <p class="muted">गलत objective answers और word-limit mistakes यहाँ save होंगी। Speaking और Writing की pronunciation/content का official AI score इस local app में उपलब्ध नहीं है।</p>
+ <div id="mistakeList"><p class="muted">अभी कोई mistake save नहीं है।</p></div>
+ <button class="secondary" id="clearMistakes">Clear mistake notebook</button>
+</section>
+
+<h2>⭐ VIP learning features</h2>
+<section class="card"><div class="two"><div><b>Included in this local edition</b><ul><li>PTE Core task-format practice areas</li><li>Speaking audio recording</li><li>Writing word-count and basic checks</li><li>Official Pearson mock-test links</li><li>Progress saved in this browser</li></ul></div><div><b>Not connected yet</b><ul><li>Live AI speaking / writing scoring</li><li>Cloud login across devices</li><li>Official Pearson question bank is linked separately</li><li>Payment and paid membership</li></ul><p class="muted">These require secure server services and account/payment integration. This file does not collect payments or claim official Pearson scoring.</p></div></div></section>
+<p class="muted">Exam format reference: Pearson Pearson PTE Core official test-format pages. This app is independent and does not reproduce Pearson’s paid question bank.</p>
+</main><footer>NAVSEEP MASTER · Independent PTE Core study interface · Not affiliated with Pearson PTE</footer>
+<script>
+const bank={
+Speaking:[
+{name:'Read Aloud',prompt:'PTE Core format: Read the displayed text aloud clearly and naturally. Practise using Pearson official sample material.'},
+{name:'Repeat Sentence',prompt:'PTE Core format: Listen to a sentence and repeat it as accurately as possible. Practise with official audio.'},
+{name:'Describe Image',prompt:'PTE Core format: Describe the key information shown in the image in a clear, organised response.'},
+{name:'Respond to a Situation',prompt:'PTE Core format: Read and listen to an everyday situation, then give an appropriate spoken response.'},
+{name:'Answer Short Question',prompt:'PTE Core format: Listen to a short question and answer with one word or a few words.'}],
+Writing:[
+{name:'Summarize Written Text',prompt:'PTE Core format: Read a passage and write a one-sentence summary within the required word limit. Use Pearson samples for practice.'},
+{name:'Write Email',prompt:'PTE Core format: Read the situation and write an email appropriate to the purpose and recipient.'}],
+Reading:[
+{name:'Reading & Writing: Fill in the Blanks',prompt:'PTE Core format: Choose the best words from dropdown options to complete a passage.'},
+{name:'Multiple Choice, Multiple Answers',prompt:'PTE Core format: Read a passage and select all options that correctly answer the question.'},
+{name:'Reorder Paragraph',prompt:'PTE Core format: Arrange text boxes in a logical order to create a coherent passage.'},
+{name:'Fill in the Blanks',prompt:'PTE Core format: Drag words into the correct gaps in a passage.'},
+{name:'Multiple Choice, Single Answer',prompt:'PTE Core format: Read a passage and select the one best answer.'}],
+Listening:[
+{name:'Summarize Spoken Text',prompt:'PTE Core format: Listen to a recording and write a summary in your own words.'},
+{name:'Multiple Choice, Multiple Answers',prompt:'PTE Core format: Listen to a recording and select all correct answers.'},
+{name:'Fill in the Blanks',prompt:'PTE Core format: Listen while reading a transcript and type the missing words.'},
+{name:'Multiple Choice, Single Answer',prompt:'PTE Core format: Listen to a recording and select the one best answer.'},
+{name:'Select Missing Word',prompt:'PTE Core format: Listen to the recording and select the missing final word or phrase.'},
+{name:'Highlight Incorrect Words',prompt:'PTE Core format: Compare the transcript with the audio and select words that differ.'},
+{name:'Write from Dictation',prompt:'PTE Core format: Listen to a sentence and type the words you hear in the correct order.'}]
+};
+let stats=JSON.parse(localStorage.getItem('pteStats')||'{"attempted":0,"correct":0}'),mod='',idx=0,mock=[],mi=0,mc=0,started=0,timer=null,recorder=null,chunks=[];
+function save(){localStorage.setItem('pteStats',JSON.stringify(stats));document.getElementById('attempted').textContent=stats.attempted;document.getElementById('correct').textContent=stats.correct;document.getElementById('accuracy').textContent=stats.attempted?Math.round(stats.correct/stats.attempted*100)+'%':'0%'}
+function el(id){return document.getElementById(id)}
+function showTask(){let q=bank[mod][idx];el('practice').classList.remove('hidden');el('moduleTag').textContent=mod;el('taskTitle').textContent=q.name;el('prompt').textContent=q.prompt;el('answerArea').innerHTML='<p class="muted">यह task type Pearson के current PTE Core exam format में शामिल है। Official sample questions और audio के लिए Pearson resources खोलें।</p><a class="primary" style="display:inline-block;text-decoration:none" href="https://www.pearsonpte.com/pte-core/preparation/" target="_blank" rel="noopener">Official practice खोलें</a>';el('feedback').classList.add('hidden');el('next').classList.remove('hidden')}
+document.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{mod=b.dataset.module;idx=0;showTask();el('practice').scrollIntoView({behavior:'smooth'})});
+el('closeTask').onclick=()=>el('practice').classList.add('hidden');el('next').onclick=()=>{idx=(idx+1)%bank[mod].length;showTask()};
+el('reviewWriting').onclick=()=>{let s=el('essay').value.trim(),words=s?s.split(/\s+/).length:0;el('wordCount').textContent=words+' words';el('writingFeedback').classList.remove('hidden');if(!words){el('writingFeedback').textContent='Write your response first.';return}let notes=[];if(words<20)notes.push('Develop your ideas with more detail.');if(!/[.!?]$/.test(s))notes.push('Check final punctuation.');if(s[0]!==s[0].toUpperCase())notes.push('Start with a capital letter.');if(!/,|;/.test(s)&&words>35)notes.push('Check sentence structure and punctuation.');el('writingFeedback').innerHTML='<b>Basic review</b><br>Word count: '+words+'<br>Sentences: '+(s.match(/[.!?]+/g)||[]).length+'<br>'+(notes.length?notes.join('<br>'):'No obvious basic issues found.')+'<br><span class="muted">This is not an AI grammar evaluation or official PTE score.</span>'};
+el('startRec').onclick=async()=>{try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});recorder=new MediaRecorder(stream);chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{let u=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType}));el('playback').src=u;el('playback').classList.remove('hidden');stream.getTracks().forEach(t=>t.stop())};recorder.start();el('startRec').disabled=true;el('stopRec').disabled=false;el('recStatus').textContent='Recording... speak now.'}catch(e){el('recStatus').textContent='Microphone unavailable or permission denied. Try opening in a browser that supports microphone access.'}};
+el('stopRec').onclick=()=>{if(recorder&&recorder.state==='recording')recorder.stop();el('startRec').disabled=false;el('stopRec').disabled=true;el('recStatus').textContent='Recording complete. Listen to your response.'};
+
+const verifiedDescriptions={Speaking:['Read Aloud','Repeat Sentence','Describe Image','Respond to a Situation','Answer Short Question'],Writing:['Summarize Written Text','Write Email'],Reading:['Reading & Writing: Fill in the Blanks','Multiple Choice, Multiple Answers','Reorder Paragraph','Fill in the Blanks','Multiple Choice, Single Answer'],Listening:['Summarize Spoken Text','Multiple Choice, Multiple Answers','Fill in the Blanks','Multiple Choice, Single Answer','Select Missing Word','Highlight Incorrect Words','Write from Dictation']};function renderVerified(){const skill=el('verifiedSkill').value,box=el('verifiedTaskList');box.innerHTML='';verifiedDescriptions[skill].forEach((name,i)=>{const d=document.createElement('details');d.style.cssText='border-top:1px solid var(--line);padding:10px 0';const sm=document.createElement('summary');sm.style.cursor='pointer';sm.innerHTML='<b>'+(i+1)+'. '+name+'</b>';d.append(sm);const p=document.createElement('p');p.className='muted';p.textContent=bank[skill][i].prompt;d.append(p);box.append(d)})}if(el('verifiedSkill')){el('verifiedSkill').onchange=renderVerified;renderVerified()}
+el('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short',year:'numeric'});save();
+</script>
+
+<script>
+(()=>{
+const input=document.getElementById('studyFiles');if(!input||input.dataset.ready)return;input.dataset.ready='1';
+const status=document.getElementById('uploadStatus'),library=document.getElementById('library');
+const key='pteMasterImportedLibraryV1';
+let items=[];try{items=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+function category(name,text,type){
+ const s=(name+' '+text).toLowerCase();
+ if(type.startsWith('audio/')||/listening|dictation|audio|lecture|transcript|spoken/.test(s))return 'Listening';
+ if(/speaking|read aloud|repeat sentence|pronunciation|describe image|oral/.test(s))return 'Speaking';
+ if(/writing|essay|summari[sz]e|grammar|paragraph|作文/.test(s))return 'Writing';
+ if(/reading|passage|comprehension|fill.?in.?the.?blank|vocabulary|reading/.test(s))return 'Reading';
+ return 'General';
+}
+function render(){
+ library.innerHTML='';
+ if(!items.length){library.innerHTML='<p class="muted">Your imported study library will appear here.</p>';return}
+ ['Speaking','Writing','Reading','Listening','General'].forEach(cat=>{
+  const group=items.filter(x=>x.category===cat);if(!group.length)return;
+  const box=document.createElement('div');box.className='card';
+  const title=document.createElement('b');title.textContent=(cat==='General'?'📁 ':'📚 ')+cat+' ('+group.length+')';box.append(title);
+  group.forEach(item=>{
+   const row=document.createElement('div');row.style.cssText='border-top:1px solid var(--line);padding-top:9px;margin-top:9px';
+   const name=document.createElement('b');name.textContent=item.name;name.style.fontSize='13px';row.append(name);
+   const meta=document.createElement('div');meta.className='muted';meta.textContent=item.kind+(item.words?' · '+item.words+' words':'')+(item.note?' · '+item.note:'');row.append(meta);
+   if(item.text){const details=document.createElement('details');details.style.marginTop='5px';const sum=document.createElement('summary');sum.textContent='Preview extracted text';sum.style.cursor='pointer';const pre=document.createElement('p');pre.className='muted';pre.style.whiteSpace='pre-wrap';pre.textContent=item.text.slice(0,3500);details.append(sum,pre);row.append(details)}
+   box.append(row);
+  });library.append(box);
+ });
+}
+function loadScript(src, test){return new Promise((resolve,reject)=>{if(test()){resolve();return}let s=document.createElement('script');s.src=src;s.onload=()=>test()?resolve():reject(Error('Library unavailable'));s.onerror=()=>reject(Error('Could not load document reader. Check internet.'));document.head.append(s)})}
+async function extract(file){
+ const ext=file.name.split('.').pop().toLowerCase(),type=file.type||'';
+ if(['txt','csv','json'].includes(ext))return await file.text();
+ if(ext==='pdf'){
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',()=>!!window.pdfjsLib);
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const data=new Uint8Array(await file.arrayBuffer()),pdf=await pdfjsLib.getDocument({data}).promise;let out='';
+  for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n),content=await page.getTextContent();out+=content.items.map(x=>x.str).join(' ')+'\\n'}
+  return out;
+ }
+ if(ext==='docx'){
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js',()=>!!window.mammoth);
+  const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return result.value;
+ }
+ if(ext==='xlsx'||ext==='xls'){
+  await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',()=>!!window.XLSX);
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});return wb.SheetNames.map(n=>'SHEET: '+n+'\\n'+XLSX.utils.sheet_to_csv(wb.Sheets[n])).join('\\n');
+ }
+ if(type.startsWith('image/'))return '';
+ if(type.startsWith('audio/')||['mp3','wav','m4a','ogg'].includes(ext))return '';
+ return '';
+}
+document.getElementById('importFiles').onclick=async()=>{
+ const files=[...input.files];if(!files.length){status.textContent='Please select one or more files first.';return}
+ const button=document.getElementById('importFiles');button.disabled=true;let added=0,failed=0;
+ for(const file of files){
+  status.textContent='Processing '+file.name+'...';
+  try{
+   const text=await extract(file),cat=category(file.name,text,file.type||'');
+   const kind=file.name.split('.').pop().toUpperCase();
+   const words=text?text.trim().split(/\s+/).filter(Boolean).length:0;
+   const note=text?'Text extracted':'Media reference only';
+   items.push({name:file.name,category:cat,kind,words,note,text:text.slice(0,25000),size:file.size,addedAt:Date.now()});
+   added++;
+  }catch(e){failed++;console.warn(e)}
+ }
+ try{localStorage.setItem(key,JSON.stringify(items))}catch(e){status.textContent='Storage limit reached. Try fewer or smaller files.';button.disabled=false;render();return}
+ render();status.textContent=added+' file(s) imported and organised. '+failed+' file(s) could not be read.';button.disabled=false;input.value='';
+};
+document.getElementById('clearLibrary').onclick=()=>{if(confirm('Remove all imported files from this browser library?')){items=[];localStorage.removeItem(key);render();status.textContent='Imported library cleared.'}};
+render();
+})();
+</script>
+
+
+
+
+
+
+
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const practice={
+ Speaking:[
+  {name:'Read Aloud',kind:'speak',instruction:'नीचे दिए गए text को natural speed और clear pronunciation के साथ aloud पढ़ें।',stimulus:'Community libraries provide an important service to local residents. They offer books, internet access, study spaces and educational activities for people of different ages.',model:'Read every word accurately. Pause briefly at commas and full stops; keep a steady pace.',phases:[{label:'Prepare (practice 35 sec)',seconds:35},{label:'Speak (practice 40 sec)',seconds:40}],timing:'Pearson: 30–40 sec preparation; speaking time varies by item.'},
+  {name:'Repeat Sentence',kind:'repeat',instruction:'Audio सुनें और वही sentence उसी क्रम में दोहराएँ।',audio:'The meeting has been moved to the main conference room.',model:'The meeting has been moved to the main conference room.',phases:[{label:'Listen and repeat (practice 40 sec)',seconds:40}],timing:'Pearson prompt is about 3–9 seconds; repeat immediately after the audio.'},
+  {name:'Describe Image',kind:'speak',instruction:'Chart को देखें और मुख्य जानकारी, तुलना तथा निष्कर्ष बोलकर बताएं।',chart:{title:'Weekly visitors at a community centre',items:[['Monday',40],['Tuesday',55],['Wednesday',70],['Thursday',60],['Friday',85]]},model:'Mention the overall trend, the highest and lowest days, and one comparison. Example opening: “The chart shows the number of visitors to a community centre over five days.”',phases:[{label:'Prepare (25 sec)',seconds:25},{label:'Speak (40 sec)',seconds:40}],timing:'Pearson: 25 sec preparation and 40 sec response.'},
+  {name:'Respond to a Situation',kind:'speak',instruction:'Situation पढ़ें। सोचें कि आप किससे बात कर रहे हैं और फिर उपयुक्त जवाब बोलें।',stimulus:'You ordered a new office chair online, but the chair arrived with a broken wheel. Contact the store and explain the problem. Ask for a replacement or repair.',model:'A polite response should explain what arrived, describe the damage, mention the order, and clearly request a replacement or repair.',phases:[{label:'Prepare (20 sec)',seconds:20},{label:'Speak (40 sec)',seconds:40}],timing:'Pearson: 20 sec preparation and 40 sec response.'},
+  {name:'Answer Short Question',kind:'short',instruction:'Audio में पूछा गया सवाल सुनें। एक शब्द या कुछ शब्दों में जवाब दें।',audio:'What do we call a person who treats teeth?',accepted:['dentist','a dentist'],model:'Dentist.',phases:[{label:'Answer (10 sec)',seconds:10}],timing:'Pearson: question audio is about 3–9 sec; answer time is 10 sec.'}
+ ],
+ Writing:[
+  {name:'Summarize Written Text',kind:'writing',instruction:'Passage पढ़ें और मुख्य विचारों को एक sentence में 25–50 words में summarize करें।',stimulus:'Many cities are investing in public transport to reduce traffic congestion and air pollution. Reliable buses and trains can help people travel to work more easily, while reducing the number of private cars on the road. However, transport systems need regular maintenance and good planning. Experts say that affordable fares, frequent services and safe stations are essential if more residents are to use public transport.',min:25,max:50,model:'Cities are improving public transport to reduce congestion and pollution, but affordable fares, reliable services, safe stations and regular maintenance are necessary to encourage residents to use it.',time:600,timing:'Pearson time: 10 minutes; response: 25–50 words.'},
+  {name:'Write Email',kind:'writing',instruction:'Situation के अनुसार 80–120 words में email लिखें और तीनों points शामिल करें।',stimulus:'You recently joined a local sports centre, but the swimming pool has been closed for maintenance for two weeks. Write an email to the manager. Include: (1) explain why you joined the centre, (2) describe how the closure affects you, and (3) ask about an alternative facility or membership extension.',min:80,max:120,model:'Subject: Swimming Pool Closure\nDear Manager,\nI joined the sports centre mainly to use the swimming pool after work because swimming helps me stay fit. I was disappointed to learn that the pool will remain closed for two weeks. This affects my weekly exercise routine, as I do not use the gym facilities regularly. Could you please let me know whether members can use another nearby pool during this period? Alternatively, I would appreciate an extension to my membership. Thank you for your help.\nKind regards,\n[Your Name]',time:540,timing:'Pearson time: 9 minutes; response: 80–120 words.'}
+ ],
+ Reading:[
+  {name:'Reading & Writing: Fill in the Blanks',kind:'blanks',instruction:'हर blank के लिए सबसे उपयुक्त शब्द चुनें।',parts:[{before:'Many employees prefer flexible working because it gives them more ',options:['control','controlled','controlling'],answer:'control',after:' over their daily schedules. It can also '},{before:'',options:['improve','improvement','improved'],answer:'improve',after:' work-life balance when clear communication is maintained.'}],model:'control; improve',explanation:'“more control over” is the correct noun phrase; “can also improve” requires the base verb.'},
+  {name:'Multiple Choice, Multiple Answers',kind:'multi',instruction:'Passage पढ़ें और सभी सही statements चुनें। एक से अधिक विकल्प सही हैं।',stimulus:'A neighbourhood garden was created by local volunteers on an unused piece of land. Residents grow vegetables, share gardening skills and donate some produce to a nearby food bank. The project also provides outdoor activities for children. The council supplies water, while volunteers organise planting and maintenance.',question:'Which statements are supported by the passage?',options:['The garden was started by local volunteers.','All vegetables are sold to restaurants.','Some produce is donated to a food bank.','The council manages all gardening work.','Children can take part in outdoor activities.'],correct:[0,2,4],explanation:'The passage says volunteers created the garden, some produce goes to a food bank, and children have outdoor activities.'},
+  {name:'Reorder Paragraph',kind:'reorder',instruction:'नीचे दिए गए sentences को logical order में लगाएँ। ↑ और ↓ से क्रम बदलें।',sentences:[{id:'c',text:'As a result, more residents began using the service for their daily journeys.'},{id:'a',text:'The town first introduced a public bicycle-sharing scheme last spring.'},{id:'d',text:'The council plans to add more stations if demand continues to grow.'},{id:'b',text:'It placed bicycles at several busy locations and offered affordable rental rates.'}],correct:['a','b','c','d'],explanation:'Start with the scheme introduction, then explain how it worked, the result, and the future plan.'},
+  {name:'Fill in the Blanks',kind:'blanks',instruction:'Word bank से हर blank में सही शब्द चुनें। कुछ options इस्तेमाल नहीं होंगे।',parts:[{before:'Regular exercise can ',options:['reduce','reduction','reduced','reducing'],answer:'reduce',after:' stress and improve sleep. A short daily walk is a simple '},{before:'',options:['habit','habitual','habits','habited'],answer:'habit',after:' that many people can maintain.'}],model:'reduce; habit',explanation:'“can reduce” uses the base verb; “a simple habit” requires a singular noun.'},
+  {name:'Multiple Choice, Single Answer',kind:'single',instruction:'Passage पढ़ें और एक सही answer चुनें।',stimulus:'A public library has extended its opening hours on weekdays. The change was introduced after a survey showed that many residents could not visit during regular working hours. The library will review visitor numbers after three months.',question:'Why did the library extend its weekday opening hours?',options:['To reduce the number of books borrowed.','Because residents needed times outside normal work hours.','To replace its weekend services.','Because the building is moving.'],correct:1,explanation:'The survey found that residents could not visit during regular working hours.'}
+ ],
+ Listening:[
+  {name:'Summarize Spoken Text',kind:'listenSummary',instruction:'Audio सुनें और 20–30 words में मुख्य विचार लिखें।',audio:'The local council is planning to improve cycling facilities across the town. New cycle lanes will connect residential areas with schools and shopping streets. The project aims to make short journeys safer, reduce traffic and encourage healthier travel. Construction will begin in the central area before expanding to other neighbourhoods.',min:20,max:30,model:'The council will build connected cycle lanes to improve safety, reduce traffic and encourage healthier journeys, starting in the town centre before expanding.',time:480,timing:'Pearson time: 8 minutes; response: 20–30 words.'},
+  {name:'Multiple Choice, Multiple Answers',kind:'multiAudio',instruction:'Audio सुनें और सभी सही options चुनें।',audio:'The museum will introduce free entry for students every Wednesday. Visitors must show a valid student card at the front desk. The museum will also offer a short guided tour at midday, but advance booking is not required.',question:'Which details are mentioned?',options:['Students can enter free on Wednesdays.','A student card must be shown.','Every visitor must book a tour in advance.','A guided tour is available at midday.'],correct:[0,1,3],explanation:'The recording mentions free Wednesday entry, student ID, and a midday tour. It says booking is not required.'},
+  {name:'Fill in the Blanks',kind:'listenBlanks',instruction:'Audio सुनें और transcript के missing words टाइप करें।',audio:'The workshop will begin at nine thirty in the main hall.',parts:[{before:'The workshop will ',answer:'begin',after:' at nine thirty in the '},{before:'',answer:'main hall',after:'.'}],model:'begin; main hall',explanation:'The recording says “begin” and “main hall”.'},
+  {name:'Multiple Choice, Single Answer',kind:'singleAudio',instruction:'Audio सुनें और एक सही answer चुनें।',audio:'The speaker explains that the new bus route will connect the hospital with the railway station. It will run every twenty minutes during the morning and evening peak periods.',question:'What is the main purpose of the new bus route?',options:['To connect the hospital and railway station.','To replace all city buses.','To provide free travel at weekends.','To transport students to school.'],correct:0,explanation:'The recording says the route connects the hospital with the railway station.'},
+  {name:'Select Missing Word',kind:'missingWord',instruction:'Audio सुनें और context के अनुसार missing ending चुनें।',audio:'The community centre has extended its evening hours so that people who work during the day can attend classes and use the facilities. The new schedule will start next month and will be reviewed after',question:'Which ending best completes the recording?',options:['three months.','the building was sold.','every morning at sunrise.','the centre closed permanently.'],correct:0,explanation:'The logical ending is “three months”, which completes the review period.'},
+  {name:'Highlight Incorrect Words',kind:'highlight',instruction:'Audio सुनें। नीचे transcript में जो words audio से अलग हैं, उन पर click करें।',audio:'The new bridge will reduce travel time and improve access to the hospital.',transcript:'The new road will reduce travel costs and improve access to the station.',wrong:[2,6,12],explanation:'Audio: “bridge”, “time”, “hospital”. Transcript में “road”, “costs”, “station” गलत हैं.'},
+  {name:'Write from Dictation',kind:'dictation',instruction:'Audio सुनें और पूरा sentence सही spelling तथा word order में टाइप करें।',audio:'Please submit the completed application before Friday afternoon.',answer:'Please submit the completed application before Friday afternoon.',explanation:'Check every word, spelling and word order.'}
+ ]
+};
+let current=null, timerId=null, phaseList=[], phaseIndex=0, secondsLeft=0, prRecorder=null, prStream=null, prChunks=[], prRecordingUrl=null;
+const mistakesKey='pteCoreMistakesV3';
+function setText(id,t){$(id).textContent=t}
+function add(parent,tag,text,cls){const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n}
+function optionList(parent,options,type='radio'){
+ const wrap=add(parent,'div',null,'answer-list');options.forEach((label,i)=>{const lab=add(wrap,'label',null,'answer-choice');const inp=document.createElement('input');inp.type=type;inp.name='pr-choice';inp.value=String(i);lab.append(inp);add(lab,'span',label)});return wrap;
+}
+function renderTypeOptions(){const skill=$('prSkill').value,sel=$('prType');sel.innerHTML='';practice[skill].forEach((q,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=q.name;sel.append(o)})}
+function addAudio(parent,text){const row=add(parent,'div',null,'row');const b=add(row,'button','▶ Play audio','secondary');b.type='button';b.onclick=()=>speak(text);add(row,'span','Browser voice practice — Pearson audio नहीं।','small-note')}
+function speak(text){if(!('speechSynthesis'in window)){alert('इस browser में text-to-speech उपलब्ध नहीं है।');return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-CA';u.rate=.9;window.speechSynthesis.speak(u)}
+function renderChart(parent,chart){const box=add(parent,'div',null,'practice-field');add(box,'b',chart.title);const bars=add(box,'div',null,'chart-bars');const max=Math.max(...chart.items.map(x=>x[1]));chart.items.forEach(([name,val])=>{const col=add(bars,'div',null,'chart-col');add(col,'b',String(val));const bar=add(col,'div',null,'chart-bar');bar.style.height=(val/max*125)+'px';add(col,'span',name,'small-note')})}
+function renderRecord(parent){const box=add(parent,'div',null,'practice-field');add(box,'b','🎙 Your speaking response');const row=add(box,'div',null,'row');const start=add(row,'button','Start recording','primary');const stop=add(row,'button','Stop recording','secondary');stop.disabled=true;const status=add(box,'p','Microphone permission may be required.','small-note');const audio=add(box,'audio');audio.controls=true;audio.classList.add('hidden');start.onclick=async()=>{try{prStream=await navigator.mediaDevices.getUserMedia({audio:true});prRecorder=new MediaRecorder(prStream);prChunks=[];prRecorder.ondataavailable=e=>{if(e.data.size)prChunks.push(e.data)};prRecorder.onstop=()=>{if(prRecordingUrl)URL.revokeObjectURL(prRecordingUrl);prRecordingUrl=URL.createObjectURL(new Blob(prChunks,{type:prRecorder.mimeType||'audio/webm'}));audio.src=prRecordingUrl;audio.classList.remove('hidden');prStream.getTracks().forEach(t=>t.stop());status.textContent='Recording saved in this page. Listen and review your response.'};prRecorder.start();start.disabled=true;stop.disabled=false;status.textContent='Recording… speak clearly.'}catch(e){status.textContent='Microphone access unavailable. Check browser permission or use the speaking recorder above.'}};stop.onclick=()=>{if(prRecorder&&prRecorder.state==='recording')prRecorder.stop();start.disabled=false;stop.disabled=true};}
+function renderTask(){
+ clearInterval(timerId);timerId=null;current=practice[$('prSkill').value][Number($('prType').value)];$('prWorkspace').classList.remove('hidden');setText('prSkillTag',$('prSkill').value);setText('prTitle',current.name);setText('prTiming',current.timing||'Practice timer: 3 minutes (not an official per-question time limit).');setText('prInstruction',current.instruction);$('prStimulus').innerHTML='';$('prAnswerArea').innerHTML='';$('prFeedback').classList.add('hidden');
+ if(current.stimulus)add($('prStimulus'),'p',current.stimulus,'question');
+ if(current.chart)renderChart($('prStimulus'),current.chart);
+ if(current.audio)addAudio($('prStimulus'),current.audio);
+ if(current.kind==='speak'||current.kind==='repeat'||current.kind==='short'){
+  if(current.kind==='repeat')add($('prStimulus'),'p','Listen carefully. The model sentence will not be displayed until you ask to reveal it.','muted');
+  if(current.kind==='short')add($('prStimulus'),'p','Speak your answer, then type it below if you want automatic text checking.','muted');
+  renderRecord($('prAnswerArea'));
+  if(current.kind==='short'){const f=add($('prAnswerArea'),'div',null,'practice-field');add(f,'label','Typed practice answer (optional)');const inp=add(f,'input');inp.id='prTextAnswer';inp.placeholder='Type one word or a few words';}
+  const checklist=add($('prAnswerArea'),'div',null,'checklist');['I spoke clearly and at a steady pace.','I included the key information / correct words.','I avoided long pauses and repeated corrections.'].forEach((t,i)=>{const lab=add(checklist,'label');const c=document.createElement('input');c.type='checkbox';c.dataset.selfcheck=String(i);lab.append(c);add(lab,'span',t)});
+ }else if(current.kind==='writing'||current.kind==='listenSummary'){
+  const f=add($('prAnswerArea'),'div',null,'practice-field');add(f,'label',`Your response (${current.min}–${current.max} words)`);const ta=add(f,'textarea');ta.id='prTextAnswer';ta.placeholder='Write your response here…';ta.rows=6;const count=add(f,'div','0 words','small-note');ta.addEventListener('input',()=>{const n=wordCount(ta.value);count.textContent=n+' words'})
+ }else if(current.kind==='blanks'||current.kind==='listenBlanks'){
+  const passage=add($('prAnswerArea'),'p',null,'question');current.parts.forEach((part,i)=>{passage.append(document.createTextNode(part.before));const sel=document.createElement(current.kind==='listenBlanks'?'input':'select');sel.dataset.blank=String(i);if(current.kind==='listenBlanks'){sel.placeholder='Type missing word';sel.style.maxWidth='180px'}else{const o=document.createElement('option');o.value='';o.textContent='Choose…';sel.append(o);part.options.forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v;sel.append(op)});sel.style.width='auto';sel.style.minWidth='130px'}passage.append(sel);passage.append(document.createTextNode(part.after))});
+ }else if(current.kind==='multi'||current.kind==='multiAudio'){
+  add($('prAnswerArea'),'p',current.question,'question');optionList($('prAnswerArea'),current.options,'checkbox');
+ }else if(current.kind==='single'||current.kind==='singleAudio'||current.kind==='missingWord'){
+  if(current.question)add($('prAnswerArea'),'p',current.question,'question');optionList($('prAnswerArea'),current.options,'radio');
+ }else if(current.kind==='reorder'){
+  const list=add($('prAnswerArea'),'div');current.sentences.forEach((x,i)=>{const row=add(list,'div',null,'reorder-row');row.dataset.id=x.id;add(row,'span',x.text,'sentence');const up=add(row,'button','↑','secondary');up.type='button';up.setAttribute('aria-label','Move up');up.onclick=()=>{const prev=row.previousElementSibling;if(prev)list.insertBefore(row,prev)};const down=add(row,'button','↓','secondary');down.type='button';down.setAttribute('aria-label','Move down');down.onclick=()=>{const next=row.nextElementSibling;if(next)list.insertBefore(next,row)}})
+ }else if(current.kind==='highlight'){
+  add($('prAnswerArea'),'p','Transcript: Select the words that do not match the audio.','muted');const words=current.transcript.split(/\s+/);const box=add($('prAnswerArea'),'div');words.forEach((w,i)=>{const b=add(box,'button',w,'practice-word');b.type='button';b.dataset.word=String(i);b.onclick=()=>b.classList.toggle('selected')})
+ }else if(current.kind==='dictation'){
+  const f=add($('prAnswerArea'),'div',null,'practice-field');add(f,'label','Type the sentence you hear');const ta=add(f,'textarea');ta.id='prTextAnswer';ta.rows=3;ta.placeholder='Type the complete sentence…'
+ }
+ phaseList=current.phases||[{label:current.time?`Timed practice (${Math.round(current.time/60)} min)`:'Practice timer (not official)',seconds:current.time||180}];phaseIndex=0;secondsLeft=phaseList[0].seconds;showTimer();
+}
+function wordCount(s){return s.trim()?s.trim().split(/\s+/).length:0}
+function showTimer(){const m=Math.floor(secondsLeft/60),s=secondsLeft%60;setText('prTimer',String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'));setText('prTimerPhase',phaseList[phaseIndex]?.label||'Timer complete')}
+function startTimer(){clearInterval(timerId);if(!phaseList.length)return;showTimer();timerId=setInterval(()=>{secondsLeft--;if(secondsLeft<=0){if(phaseIndex<phaseList.length-1){phaseIndex++;secondsLeft=phaseList[phaseIndex].seconds;showTimer()}else{secondsLeft=0;showTimer();clearInterval(timerId);timerId=null;setText('prTimerPhase','Time is up')}}else showTimer()},1000)}
+function resetTimer(){clearInterval(timerId);timerId=null;phaseIndex=0;secondsLeft=phaseList[0]?.seconds||0;showTimer()}
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9']/g,' ').replace(/\s+/g,' ').trim()}
+function answerText(){if(!current)return '';const k=current.kind;if(k==='multi'||k==='multiAudio'||k==='single'||k==='singleAudio'||k==='missingWord'){return [...$('prAnswerArea').querySelectorAll('input[name="pr-choice"]:checked')].map(x=>Number(x.value)).join(', ')}if(k==='blanks'||k==='listenBlanks')return [...$('prAnswerArea').querySelectorAll('[data-blank]')].map(x=>x.value).join(' | ');if(k==='reorder')return [...$('prAnswerArea').querySelectorAll('.reorder-row')].map(x=>x.dataset.id).join(' → ');if(k==='highlight')return [...$('prAnswerArea').querySelectorAll('.practice-word.selected')].map(x=>Number(x.dataset.word)).join(', ');if(k==='writing'||k==='listenSummary'||k==='dictation'||k==='short')return $('prTextAnswer')?.value||'';return 'Speaking recording / self-check'}
+function getExpected(){const k=current.kind;if(k==='multi'||k==='multiAudio')return current.correct.map(i=>current.options[i]).join('; ');if(k==='single'||k==='singleAudio'||k==='missingWord')return current.options[current.correct];if(k==='blanks'||k==='listenBlanks')return current.parts.map(x=>x.answer).join('; ');if(k==='reorder')return current.correct.map(id=>current.sentences.find(x=>x.id===id).text).join(' → ');if(k==='highlight')return current.wrong.map(i=>current.transcript.split(/\s+/)[i]).join(', ');if(k==='dictation')return current.answer;if(k==='short')return current.accepted.join(' / ');return current.model||''}
+function saveMistake(record){let arr=[];try{arr=JSON.parse(localStorage.getItem(mistakesKey)||'[]')}catch(e){}arr.unshift({...record,at:Date.now()});arr=arr.slice(0,50);localStorage.setItem(mistakesKey,JSON.stringify(arr));renderMistakes()}
+function renderMistakes(){let arr=[];try{arr=JSON.parse(localStorage.getItem(mistakesKey)||'[]')}catch(e){}setText('mistakeCount',arr.length+' saved');const box=$('mistakeList');box.innerHTML='';if(!arr.length){add(box,'p','अभी कोई mistake save नहीं है।','muted');return}arr.slice(0,20).forEach(m=>{const item=add(box,'div',null,'mistake-item');add(item,'b',m.skill+' · '+m.type);add(item,'p',m.question||'Practice answer','muted');add(item,'p','Your answer: '+(m.answer||'No answer'));add(item,'p','Correct answer: '+(m.expected||'See explanation'));if(m.explanation)add(item,'p',m.explanation,'small-note');add(item,'div',new Date(m.at).toLocaleString(),'small-note')})}
+function objectiveResult(ok,detail,explanation){const ans=answerText(),expected=getExpected();let attempted=JSON.parse(localStorage.getItem('pteStats')||'{"attempted":0,"correct":0}');attempted.attempted=(attempted.attempted||0)+1;if(ok)attempted.correct=(attempted.correct||0)+1;localStorage.setItem('pteStats',JSON.stringify(attempted));if(typeof save==='function'){stats=attempted;save()}const fb=$('prFeedback');fb.classList.remove('hidden');fb.innerHTML='';add(fb,'b',ok?'Correct!':'Review this answer',ok?'good':'bad');add(fb,'p',detail);add(fb,'p','Correct answer: '+expected);if(explanation)add(fb,'p',explanation,'small-note');if(!ok)saveMistake({skill:$('prSkill').value,type:current.name,question:current.instruction,answer:ans,expected,explanation});}
+function check(){if(!current)return;const k=current.kind;const fb=$('prFeedback');fb.classList.remove('hidden');fb.innerHTML='';
+ if(k==='speak'||k==='repeat'){const checks=[...$('prAnswerArea').querySelectorAll('[data-selfcheck]')].filter(x=>x.checked).length;add(fb,'b','Self-review only');add(fb,'p',`You marked ${checks} of 3 speaking checks. Listen to your recording and repeat the task if needed.`);add(fb,'p','This app cannot reliably score pronunciation, fluency or spoken content like Pearson.','small-note');return}
+ if(k==='writing'||k==='listenSummary'){const text=$('prTextAnswer').value,n=wordCount(text),ok=n>=current.min&&n<=current.max;add(fb,'b',ok?'Word count is within range':'Word count needs correction',ok?'good':'bad');add(fb,'p',`Your response: ${n} words. Required: ${current.min}–${current.max} words.`);add(fb,'p','This is only a word-count/form check. Content, grammar and official score are not evaluated.','small-note');if(!ok)saveMistake({skill:$('prSkill').value,type:current.name,question:current.instruction,answer:n+' words',expected:current.min+'–'+current.max+' words',explanation:'Revise the response to meet the official task word range.'});return}
+ if(k==='short'){const val=norm($('prTextAnswer').value),ok=current.accepted.map(norm).includes(val);objectiveResult(ok,ok?'Typed practice answer matches the expected response.':'Typed practice answer does not match the expected response.');return}
+ let ok=false,detail='';
+ if(k==='single'||k==='singleAudio'||k==='missingWord'){const selected=[...$('prAnswerArea').querySelectorAll('input[name="pr-choice"]:checked')].map(x=>Number(x.value));ok=selected.length===1&&selected[0]===current.correct;detail=ok?'You selected the correct option.':'Your selected option is not the correct answer.'}
+ else if(k==='multi'||k==='multiAudio'){const selected=[...$('prAnswerArea').querySelectorAll('input[name="pr-choice"]:checked')].map(x=>Number(x.value)).sort((a,b)=>a-b),expected=[...current.correct].sort((a,b)=>a-b);ok=selected.length===expected.length&&selected.every((v,i)=>v===expected[i]);const hits=selected.filter(v=>expected.includes(v)).length,wrong=selected.filter(v=>!expected.includes(v)).length,partial=Math.max(0,hits-wrong);detail=`Practice partial-credit guide: ${partial}/${expected.length}. Correct selections: ${hits}; incorrect selections: ${wrong}. Full marks require all correct options and no incorrect options.`}
+ else if(k==='blanks'||k==='listenBlanks'){const selected=[...$('prAnswerArea').querySelectorAll('[data-blank]')].map(x=>norm(x.value)),expected=current.parts.map(x=>norm(x.answer));ok=selected.length===expected.length&&selected.every((v,i)=>v===expected[i]);detail=`Correct blanks: ${selected.filter((v,i)=>v===expected[i]).length} of ${expected.length}.`}
+ else if(k==='reorder'){const selected=[...$('prAnswerArea').querySelectorAll('.reorder-row')].map(x=>x.dataset.id);ok=selected.join('|')===current.correct.join('|');detail=ok?'All paragraphs are in the correct order.':'The paragraph order is not fully correct.'}
+ else if(k==='highlight'){const selected=[...$('prAnswerArea').querySelectorAll('.practice-word.selected')].map(x=>Number(x.dataset.word)).sort((a,b)=>a-b),expected=[...current.wrong].sort((a,b)=>a-b);ok=selected.length===expected.length&&selected.every((v,i)=>v===expected[i]);detail=`You highlighted ${selected.length} word(s); ${expected.length} word(s) differ from the audio.`}
+ else if(k==='dictation'){const got=norm($('prTextAnswer').value),expected=norm(current.answer);ok=got===expected;const a=got.split(' ').filter(Boolean),b=expected.split(' ');let matches=0;a.forEach((w,i)=>{if(w===b[i])matches++});detail=`Exact sentence match: ${ok?'yes':'no'}. Word positions matched: ${matches}/${b.length}.`}
+ objectiveResult(ok,detail,current.explanation);
+}
+function reveal(){if(!current)return;const fb=$('prFeedback');fb.classList.remove('hidden');fb.innerHTML='';add(fb,'b','Model answer / key points');add(fb,'p',getExpected());if(current.model&&current.model!==getExpected())add(fb,'p',current.model,'small-note');if(current.explanation)add(fb,'p',current.explanation,'small-note');if(current.kind==='speak'||current.kind==='repeat')add(fb,'p','Compare your recording with these key points. This is not an official score.','small-note')}
+$('prSkill').addEventListener('change',()=>{renderTypeOptions();renderTask()});$('prType').addEventListener('change',renderTask);$('prLoad').onclick=renderTask;$('prTimerStart').onclick=startTimer;$('prTimerReset').onclick=resetTimer;$('prCheck').onclick=check;$('prReveal').onclick=reveal;$('prNext').onclick=()=>{const s=$('prSkill').value,n=practice[s].length;$('prType').value=String((Number($('prType').value)+1)%n);renderTask();$('practiceRoom').scrollIntoView({behavior:'smooth'})};$('clearMistakes').onclick=()=>{if(confirm('Clear all saved mistakes from this browser?')){localStorage.removeItem(mistakesKey);renderMistakes()}};
+document.querySelectorAll('[data-module]').forEach(btn=>{btn.onclick=()=>{$('prSkill').value=btn.dataset.module;renderTypeOptions();$('prType').value='0';renderTask();$('practiceRoom').scrollIntoView({behavior:'smooth'})}});
+renderTypeOptions();renderTask();renderMistakes();
+})();
+</script>
+
+<script>if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body></html>
